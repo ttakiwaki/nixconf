@@ -435,7 +435,16 @@ vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", { desc = "Toggle Termin
 vim.keymap.set("n", "<leader>rp", function()
     vim.cmd("write")
     local file = vim.fn.shellescape(vim.fn.expand("%:p"))
-    require("toggleterm").exec("python3 " .. file, 1, nil, nil, "float", nil, false)
+    local venv = vim.fs.find({ ".venv", "venv" }, {
+        path = vim.fn.expand("%:p:h"),
+        upward = true,
+        type = "directory",
+    })[1] or vim.env.VIRTUAL_ENV
+    local cmd = "python3 " .. file
+    if venv and vim.fn.filereadable(venv .. "/bin/activate") == 1 then
+        cmd = "source " .. vim.fn.shellescape(venv .. "/bin/activate") .. " && " .. cmd
+    end
+    require("toggleterm").exec(cmd, 1, nil, nil, "float", nil, false)
 end, { desc = "Run Python File" })
 
 -- LSP shortcuts
@@ -449,8 +458,4 @@ vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 end, { desc = "Format Buffer" })
 
 -- Home-row habits
-for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
-    vim.keymap.set("n", key, "<Nop>", { desc = "Disable arrow key in normal mode" })
-    vim.keymap.set("i", key, "<Nop>", { desc = "Disable arrow key in insert mode" })
-end
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode with jk" })

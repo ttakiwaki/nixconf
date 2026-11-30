@@ -1,0 +1,6 @@
+brew "media-control"
+brew "opencode"
+
+cask "android-platform-tools"
+cask "kitty"
+cask "vorssaint"

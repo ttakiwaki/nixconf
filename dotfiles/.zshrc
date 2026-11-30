@@ -36,9 +36,10 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 
     alias poweroff="osascript -e 'tell app \"System Events\" to shut down'"
 
-    # Nix Aliases
+    # Nix & Brew Aliases
     alias ngc="nix-collect-garbage -d"
-    alias nrs="home-manager switch --flake ~/nixconf#macos --impure --no-warn-dirty"
+    alias nrs="home-manager switch --flake ~/nixconf#macos --impure --option warn-dirty false"
+    alias brs='brew bundle install --file="$HOME/nixconf/hosts/macos/Brewfile" && brew bundle cleanup --file="$HOME/nixconf/hosts/macos/Brewfile" --force --zap'
 fi
 
 # Zsh Configurations
