@@ -65,7 +65,8 @@ vim.api.nvim_set_hl(0, "Pmenu", { ctermbg = 0, ctermfg = 7 })        -- Completi
 vim.api.nvim_set_hl(0, "PmenuSel", { ctermbg = 4, ctermfg = 0, bold = true })
 vim.api.nvim_set_hl(0, "FloatBorder", { ctermfg = 8, ctermbg = "none" })
 vim.api.nvim_set_hl(0, "WinSeparator", { ctermfg = 8, ctermbg = "none" })
-vim.api.nvim_set_hl(0, "MiniIndentscopeSymbol", { ctermfg = 8 })
+vim.api.nvim_set_hl(0, "SnacksIndent", { ctermfg = 8 })
+vim.api.nvim_set_hl(0, "SnacksIndentScope", { ctermfg = 4 })
 vim.api.nvim_set_hl(0, "MiniPickMatchCurrent", { ctermbg = 0, ctermfg = 15, bold = true })
 vim.api.nvim_set_hl(0, "MiniPickPrompt", { ctermfg = 4, ctermbg = "none", bold = true })
 vim.api.nvim_set_hl(0, "MiniStarterHeader",     { ctermfg = 14, bold = true })
@@ -221,6 +222,7 @@ vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/akinsho/toggleterm.nvim",
     "https://github.com/stevearc/conform.nvim",
+    "https://github.com/folke/snacks.nvim",
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
 })
 
@@ -259,7 +261,9 @@ statusline.setup({
         end,
     },
 })
-require("mini.indentscope").setup({ symbol = "│" })
+require("snacks").setup({
+    indent = { enabled = true },
+})
 require("mini.notify").setup()
 require("mini.diff").setup()
 local hour = tonumber(os.date("%H"))
@@ -338,6 +342,17 @@ require("blink.cmp").setup({
 })
 
 -- Built-in LSP (Neovim 0.11+ native vim.lsp.enable)
+vim.lsp.config("pyright", {
+    before_init = function(_, config)
+        local root = config.root_dir or vim.fn.getcwd()
+        local venv_python = root .. "/.venv/bin/python"
+        if vim.uv.fs_stat(venv_python) then
+            config.settings = config.settings or {}
+            config.settings.python = config.settings.python or {}
+            config.settings.python.pythonPath = venv_python
+        end
+    end,
+})
 vim.lsp.enable({ "lua_ls", "nil_ls", "pyright", "gopls", "ruff" })
 
 vim.diagnostic.config({
@@ -352,6 +367,24 @@ vim.diagnostic.config({
     },
 })
 
+-- Differentiate plain HTML from Jinja/HTMX HTML templates
+vim.filetype.add({
+    extension = {
+        j2 = "htmldjango",
+        jinja = "htmldjango",
+        jinja2 = "htmldjango",
+        html = function(_, bufnr)
+            local lines = vim.api.nvim_buf_get_lines(bufnr, 0, 50, false)
+            for _, line in ipairs(lines) do
+                if line:match("{[%%{#]") then
+                    return "htmldjango"
+                end
+            end
+            return "html"
+        end,
+    },
+})
+
 -- Code Formatting (conform.nvim)
 require("conform").setup({
     formatters_by_ft = {
@@ -359,6 +392,24 @@ require("conform").setup({
         lua = { "stylua" },
         nix = { "nixfmt" },
         go = { "gofmt" },
+        html = { "prettier" },
+        htmldjango = { "prettier_jinja" },
+        css = { "prettier" },
+        javascript = { "prettier" },
+        typescript = { "prettier" },
+        json = { "prettier" },
+        yaml = { "prettier" },
+        markdown = { "prettier" },
+    },
+    formatters = {
+        prettier_jinja = {
+            command = "prettier",
+            args = {
+                "--parser", "jinja-template",
+                "--plugin", vim.fn.expand("~/.local/share/prettier-jinja/node_modules/prettier-plugin-jinja-template/lib/index.js"),
+                "--stdin-filepath", "$FILENAME",
+            },
+        },
     },
     format_on_save = {
         timeout_ms = 500,
@@ -396,3 +447,10 @@ vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diag
 vim.keymap.set({ "n", "v" }, "<leader>cf", function()
     require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format Buffer" })
+
+-- Home-row habits
+for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
+    vim.keymap.set("n", key, "<Nop>", { desc = "Disable arrow key in normal mode" })
+    vim.keymap.set("i", key, "<Nop>", { desc = "Disable arrow key in insert mode" })
+end
+vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode with jk" })

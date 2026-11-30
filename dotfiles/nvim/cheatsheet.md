@@ -53,3 +53,4 @@
 | `Ctrl+h/j/k/l`        | Normal          | Move between splits                                               |
 | `Shift+h` / `Shift+l` | Normal          | Previous / next buffer                                            |
 | `Shift+j` / `Shift+k` | Visual          | Move selected lines down / up                                     |
+| `jk`                  | Insert          | Exit insert mode (arrow keys disabled in Normal & Insert)         |

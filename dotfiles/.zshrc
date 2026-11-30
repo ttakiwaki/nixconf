@@ -38,7 +38,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 
     # Nix Aliases
     alias ngc="nix-collect-garbage -d"
-    alias nrs="home-manager switch --flake ~/nixconf#macos --impure"
+    alias nrs="home-manager switch --flake ~/nixconf#macos --impure --no-warn-dirty"
 fi
 
 # Zsh Configurations

@@ -12,6 +12,9 @@ in
   home.username = builtins.getEnv "USER";
   home.homeDirectory = builtins.getEnv "HOME";
   home.stateVersion = "24.11";
+  home.enableNixpkgsReleaseCheck = false;
+
+  news.display = "silent";
 
   xdg.configFile = {
     # Configuration Directories

@@ -5,35 +5,39 @@
     # Applications
     btop
     fastfetch
-    yazi
+    fetch
     neovim
+    yazi
     inputs.kwall.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Tools
-    nixd
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-    ffmpeg
-    mpv
-    fzf
     chafa
-    tree
+    fd
+    ffmpeg
     fish
+    fzf
     git-lfs
     imagemagick
     jq
+    mpv
     mupdf
-    nodejs
-    tree-sitter
     ripgrep
-    fd
-    uv
+    tree
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+
+    # Development
+    nixd
+    nodejs
+    pyright
     ruff
+    tree-sitter
+    uv
 
     # Fonts
+    fira-code
     geist-font
     jetbrains-mono
-    fira-code
     nerd-fonts.symbols-only
   ];
 }
