@@ -1,6 +1,6 @@
 <div align="center">
   <h1>taki's universal nix conf</h1>
-  <p><em>A Nix Flake and Home Manager configuration for managing packages and dotfiles.</em></p>
+  <p><em>My Nix Flake and Home Manager configuration for managing packages and dotfiles.</em></p>
 </div>
 
 <p align="center">
