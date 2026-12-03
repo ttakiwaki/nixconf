@@ -2,7 +2,7 @@
 
 options=(
   style=rounded
-  width=6.5
+  width=5.5
   hidpi=on
   order=above
   active_color=0xffe2e2e3

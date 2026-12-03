@@ -29,6 +29,7 @@
 | :---------- | :---------------- | :--------------------------------------------- |
 | `Ctrl+\`    | Normal / Terminal | Toggle floating terminal                       |
 | `<Space>tt` | Normal            | Toggle floating terminal                       |
+| `<Space>td` | Normal            | Toggle Discord Rich Presence (`cord.nvim`, off by default) |
 | `<Space>rp` | Normal            | Save & run current Python file in terminal     |
 | `Ctrl+\ Ctrl+n` | Terminal      | Exit typing mode to Normal mode                |
 

@@ -216,6 +216,20 @@ end
 -- ==========================================================================
 -- 3. PLUGINS (Built-in vim.pack in Neovim 0.12+)
 -- ==========================================================================
+vim.g.cord_defer_startup = true -- Keep Discord Rich Presence off until toggled on
+
+vim.api.nvim_create_autocmd("PackChanged", {
+    callback = function(ev)
+        local name, kind = ev.data.spec.name, ev.data.kind
+        if name == "cord.nvim" and (kind == "install" or kind == "update") then
+            if not ev.data.active then
+                vim.cmd.packadd("cord.nvim")
+            end
+            pcall(vim.cmd, "Cord update")
+        end
+    end,
+})
+
 vim.pack.add({
     "https://github.com/nvim-mini/mini.nvim",
     "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -223,6 +237,7 @@ vim.pack.add({
     "https://github.com/akinsho/toggleterm.nvim",
     "https://github.com/stevearc/conform.nvim",
     "https://github.com/folke/snacks.nvim",
+    "https://github.com/vyfor/cord.nvim",
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
 })
 
@@ -317,6 +332,7 @@ miniclue.setup({
         { mode = "n", keys = "<Leader>f", desc = "+Find" },
         { mode = "n", keys = "<Leader>c", desc = "+Code" },
         { mode = "n", keys = "<Leader>r", desc = "+Run" },
+        { mode = "n", keys = "<Leader>t", desc = "+Toggle" },
     },
 })
 
@@ -432,6 +448,27 @@ vim.keymap.set("n", "<leader>fg", "<cmd>Pick grep_live<CR>", { desc = "Live Grep
 vim.keymap.set("n", "<leader>fb", "<cmd>Pick buffers<CR>", { desc = "Find Buffers" })
 vim.keymap.set("n", "<leader>e", function() require("mini.files").open() end, { desc = "File Explorer" })
 vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", { desc = "Toggle Terminal" })
+
+-- Discord Rich Presence (cord.nvim) — off by default, toggle with <leader>td
+local cord_initialized = false
+local cord_enabled = false
+vim.keymap.set("n", "<leader>td", function()
+    if not cord_initialized then
+        require("cord").setup({
+            display = {
+                theme = "atom",
+                flavor = "accent",
+            },
+        })
+        cord_initialized = true
+        cord_enabled = true
+        vim.notify("Discord Rich Presence: ON", vim.log.levels.INFO)
+        return
+    end
+    vim.cmd("Cord toggle")
+    cord_enabled = not cord_enabled
+    vim.notify("Discord Rich Presence: " .. (cord_enabled and "ON" or "OFF"), vim.log.levels.INFO)
+end, { desc = "Toggle Discord Presence" })
 vim.keymap.set("n", "<leader>rp", function()
     vim.cmd("write")
     local file = vim.fn.shellescape(vim.fn.expand("%:p"))
