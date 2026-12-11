@@ -1,8 +1,6 @@
 # taki's universal nix conf
 
-_My Nix Flake and Home Manager configuration for managing packages and dotfiles._
-
----
+> _My Nix Flake and Home Manager configuration for managing packages and dotfiles._
 
 Declarative dotfiles and package configurations managed by **Nix** and **Home Manager**. Designed to be fully reproducible while keeping cross-platform terminal utilities isolated from OS-specific graphical configurations.
 
@@ -15,9 +13,8 @@ Declarative dotfiles and package configurations managed by **Nix** and **Home Ma
 
 ## macOS
 
----
-
 Built around a translucent, frosted-glass aesthetic. Instead of static themes, the entire environment adapts dynamically to the current wallpaper.
+
 ![macOS preview](previews/mac_preview.png)
 
 ### Core Components:
