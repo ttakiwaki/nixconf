@@ -39,7 +39,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     # Nix & Brew Aliases
     alias ngc="nix-collect-garbage -d"
     alias nrs="home-manager switch --flake ~/tnix#macos --impure --option warn-dirty false"
-    alias nfu="nix flake update --tnix ~/nixconf"
+    alias nfu="nix flake update --flake ~/tnix"
     alias brs='brew bundle install --file="$HOME/tnix/hosts/macos/Brewfile" && brew bundle cleanup --file="$HOME/nixconf/hosts/macos/Brewfile" --force --zap'
 fi
 
