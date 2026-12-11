@@ -29,7 +29,9 @@ Built around a translucent, frosted-glass aesthetic. Instead of static themes, t
 
 - [SketchyBar](https://github.com/felixkratz/sketchybar)
 
-> Replaces the native macOS menu bar with a minimal, translucent bar that stays neutral over any wallpaper. Displays date & time, system-buttons (opens their respective menu in the System Settings), and a custom media player widget. Clicking the media item opens a popup with cover art and playback controls. Long track titles scroll as a marquee on hover. _Tip: Hide the native macOS menu bar in System Settings._
+> Replaces the native macOS menu bar with a minimal, translucent bar that stays neutral over any wallpaper. Displays date & time, system-buttons (opens their respective menu in the System Settings), and a custom media player widget. Clicking the media item opens a popup with cover art and playback controls. Long track titles scroll as a marquee on hover.
+>
+>_Tip: Hide the native macOS menu bar in System Settings._
 
 - Terminal & Editor
 
