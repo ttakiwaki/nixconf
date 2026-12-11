@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  dotfilesDir = "${config.home.homeDirectory}/nixconf/dotfiles";
+  dotfilesDir = "${config.home.homeDirectory}/tnix/dotfiles";
 in
 {
   imports = [
