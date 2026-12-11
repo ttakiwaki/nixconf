@@ -304,7 +304,7 @@ starter.setup({
     },
 })
 
--- Editing Ergonomics (the "LazyVim feel")
+-- Editing Ergonomics 
 require("mini.pairs").setup()    -- Auto-close (), [], {}, ""
 require("mini.surround").setup() -- sa (add), sd (delete), sr (replace) surroundings
 require("mini.ai").setup()       -- Better text objects: va), cin", daf (function)

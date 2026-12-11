@@ -3,5 +3,3 @@ edit = [{ run = "nvim %s", block = true, for = "unix" }]
 
 [mgr]
 show_hidden = false
-border_symbol = "│"
-border_style  = { fg = "darkgray" }

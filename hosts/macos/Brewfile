@@ -1,5 +1,6 @@
 brew "media-control"
 brew "opencode"
+brew "glow"
 
 cask "android-platform-tools"
 cask "kitty"

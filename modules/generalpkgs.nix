@@ -20,7 +20,6 @@
     imagemagick
     jq
     mpv
-    mupdf
     ripgrep
     tree
     zsh-autosuggestions
@@ -28,11 +27,13 @@
 
     # Development
     nixd
+    go
     nodejs
     pyright
     ruff
     tree-sitter
     uv
+    # glow - until it updates to v3.1.0
 
     # Fonts
     fira-code
